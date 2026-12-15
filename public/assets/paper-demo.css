@@ -1,0 +1,20 @@
+.example {
+  margin: 24px 0 0;
+  padding: clamp(14px,3vw,28px);
+  border: 1px solid #bccde5;
+  border-radius: 12px;
+  background: white;
+}
+.example figcaption { color: var(--muted); font-size: 16px; }
+.example svg { display: block; width: min(100%,600px); margin: 12px auto; }
+.example fieldset { display: flex; flex-wrap: wrap; border: none; min-inline-size: 0; gap: 8px; margin: 14px 0; padding: 0; }
+.example legend { font: 610 19px/1.3 var(--title-font); margin-bottom: 10px; padding: 0; }
+.example label { display: flex; align-items: center; padding: 8px 12px; min-height: 44px; gap: 8px; color: #254066; font: 560 16px/1.3 var(--title-font); border-radius: 7px; border: 1px solid #637cae; cursor: pointer; }
+.example input { accent-color: var(--accent); height: 16px; width: 16px; margin: 0; }
+.example label:has(:checked) { border-color: var(--accent); color: #123e91; background: #e5efff; }
+.example label:focus-within { outline: 3px solid #ae4a00; outline-offset: 2px; }
+.example .outcome { padding-top: 14px; border-top: 1px solid var(--line); }
+.example:has([value="first"]:checked) .second,
+.example:has([value="second"]:checked) .first { display: none; }
+.example .outcome b { color: #123e91; }
+.example + .catch { margin-top: 16px; }

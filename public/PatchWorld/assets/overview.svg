@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="128" viewBox="0 0 840 128" role="img" aria-labelledby="title description">
+  <title id="title">From recorded moves to an executable world model</title>
+  <desc id="description">Successful and blocked actions inform a Python program. Replay checks guide its repair. An agent uses the repaired simulator to compare possible next moves.</desc>
+  <defs>
+    <g id="flow" fill="none" stroke="#536b9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 64h90m-10-9 10 9-10 9"/>
+    </g>
+    <pattern id="cells" x="630" y="15" width="28" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h28" fill="none" stroke="#a6bce5" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <use href="#flow" x="236"/>
+  <use href="#flow" x="516"/>
+  <g stroke="#203b79" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A log with the same action producing different outcomes. -->
+    <rect x="72" y="25" width="117" height="92" rx="7" fill="#b7caf5"/>
+    <rect x="81" y="17" width="117" height="92" rx="7" fill="#e1eaff"/>
+    <rect x="90" y="9" width="117" height="92" rx="7" fill="#fff"/>
+    <path d="M105 32h10m-5-5 5 5-5 5m-5 18h10m-5-5 5 5-5 5m-5 18h10m-5-5 5 5-5 5" fill="none"/>
+    <path d="M126 32h35m-35 23h35m-35 23h26" stroke="#496799" stroke-width="5"/>
+    <path d="m177 32 5 5 10-11m-15 52 5 5 10-11" fill="none" stroke="#11725d" stroke-width="3.5"/>
+    <path d="m179 50 11 11m0-11-11 11" stroke="#bd492a" stroke-width="3.5"/>
+    <!-- A code edit and its replay loop. -->
+    <rect x="349" y="16" width="142" height="93" rx="8" fill="#d6e3ff"/>
+    <rect x="344" y="11" width="142" height="93" rx="8" fill="#fff"/>
+    <path d="M344 31V19q0-8 8-8h126q8 0 8 8v12Z" fill="#263f79"/>
+    <path d="M356 21h1m7 0h1m7 0h1" stroke="#fff" stroke-width="4"/>
+    <path d="M359 48h19m9 0h36m-50 13h32m9 0h26m-81 27h22m9 0h23" stroke="#506d9e" stroke-width="4.5"/>
+    <rect x="353" y="68" width="90" height="14" rx="3" fill="#cbefe5" stroke="none"/>
+    <path d="M358 75h8m-4-4v8m10-4h56" stroke="#0b705b"/>
+    <circle cx="473" cy="90" r="26" fill="#f3f7ff"/>
+    <path d="M459 86a15 15 0 1 1 2 12m-3-20 1 9 8-2" fill="none" stroke="#2346b9" stroke-width="3"/>
+    <path d="m467 91 5 5 9-11" fill="none" stroke="#11725d" stroke-width="3.5"/>
+    <!-- Two candidate paths through a small grid, not measured trajectories. -->
+    <rect x="635" y="20" width="140" height="96" rx="6" fill="#c5d6fc"/>
+    <rect x="630" y="15" width="140" height="96" rx="6" fill="#f4f7ff"/>
+    <rect x="630" y="15" width="140" height="96" rx="6" fill="url(#cells)"/>
+    <path d="M658 15v24h28m28-24v24m-56 72V87h28m28 24V87h28V63" fill="none" stroke-width="5"/>
+    <path d="M644 99V51h56V27h-14" fill="none" stroke="#244bb9" stroke-width="4"/>
+    <path d="M700 51h56V32" fill="none" stroke="#136b60" stroke-width="4" stroke-dasharray="6 7"/>
+    <path d="m692 20-8 7 8 7" fill="none" stroke="#244bb9" stroke-width="3.5"/>
+    <circle cx="644" cy="99" r="7" fill="#244bb9" stroke="#fff" stroke-width="2"/>
+    <circle cx="700" cy="51" r="5" fill="#fff"/>
+    <path d="M754 35V6l21 7-21 8Z" fill="#e67043"/>
+  </g>
+</svg>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisualPatchWorld: Code LLMs as Hypothesis Generators for Executable World Models</title>
+  <meta name="description" content="See how VisualPatchWorld learns executable models of robot motion and why adding tested routines can hurt planning.">
+  <link rel="icon" href="../assets/knowcomp.png">
+  <link rel="stylesheet" href="../assets/paper.css">
+  <script src="../assets/research-citation.js" defer></script>
+  <link rel="stylesheet" href="../assets/research-page.css">
+  <link rel="stylesheet" href="../assets/paper-demo.css">
+</head>
+<body id="top">
+<nav class="paper-nav" aria-label="Group navigation">
+  <div>
+    <a class="brand" href="../"><img src="../assets/knowcomp.png" alt="" width="240" height="173">HKBU KnowComp</a>
+    <a href="../people/">People</a><a href="../projects/">All projects</a><a href="../publications/">Publications</a>
+  </div>
+</nav>
+<header class="paper-card" id="paper">
+  <h1><strong>VisualPatchWorld:</strong> Code LLMs as Hypothesis Generators for Executable World Models</h1>
+  <p class="byline"><span>Jiaxin Bai<sup>1</sup></span> <span>Jiaxuan Xiong<sup>1</sup></span></p>
+  <p class="affiliations"><span><sup>1</sup>Hong Kong Baptist University</span></p>
+  <nav aria-label="Paper resources">
+    <a href="paper.pdf">Paper PDF <span aria-hidden="true">↗</span></a>
+    <a href="https://arxiv.org/abs/2607.25236v2">arXiv <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/HKBU-KnowComp/VisualPatchWorld">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#bibtex"><span aria-hidden="true">{ }</span> BibTeX</a>
+  </nav>
+  <figure class="overview">
+    <a href="paper.pdf#page=2" aria-label="Open the full overview in the paper">
+      <img src="assets/overview.svg" width="840" height="128" alt="Programs compete to explain motion observed in a sequence of images.">
+      <div class="stages"><span>Track objects</span><span>Propose programs</span><span>Check predictions</span></div>
+    </a>
+  </figure>
+</header>
+<nav class="research-nav" aria-label="Page sections"><div class="research-wrap"><a href="#top">VisualPatchWorld</a><a href="#arm">Reacher</a><a href="#method">Method</a><a href="#contact">PushT</a><a href="#compare">Compare models</a><a href="#pixels">Vision</a></div></nav>
+<main class="research-wrap">
+  <p class="story-title">The fingertip that wouldn’t move</p>
+  <p class="deck">Watch a robot arm turn. You can describe its fingertip as a dot moving across a screen or as the end of two rotating links. When a language model wrote both programs, only one followed the arc.</p>
+
+  <section id="arm">
+    <h2>Why did one prediction stop at the starting point?</h2>
+    <p class="answer"><strong>The dot model learned to barely move. The joint model used the arm’s angles to trace the fingertip’s path.</strong></p>
+    <p class="body-copy">Both programs came from the same model call. Fitting the dot model to recorded motion shrank its response to actions almost to zero. The other program could turn two joint angles into the position of the fingertip.</p>
+    <figure class="research-figure">
+      <a href="assets/arm.png"><img src="assets/arm.png" width="1338" height="660" alt="The joint model follows the recorded arc, while the dot model stays at the purple cross. Its error rises sharply after ten steps."></a>
+      <figcaption>One 40-step Reacher trajectory on the left; average fingertip error across six held-out episodes on the right. From <a href="paper.pdf#page=7">Bai and Xiong</a>.</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <h2>How does VisualPatchWorld pick a program?</h2>
+    <p class="answer"><strong>It asks for six possible rules, fits their constants to recorded movements, then tests each rule over five steps.</strong></p>
+    <p class="body-copy">Given the objects and states extracted from images, the language model proposes how the objects move. A numerical optimizer estimates quantities such as arm length. The researchers then compare predictions against recordings they set aside.</p>
+    <p class="catch">That search can’t recover a rule the model never proposed.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Why is pushing a T-shaped block harder?</h2>
+    <p class="answer"><strong>Most contacts hit the bottom edge. The rare side contacts matter when the planner needs to turn the block.</strong></p>
+    <p class="body-copy">The researchers tested the contact code on synthetic examples, estimated the block’s outline from recorded touches and identified how the pusher moves. They gave each contact mode equal weight during revision so frequent touches wouldn’t drown out rare ones.</p>
+    <figure class="research-figure">
+      <a href="assets/pusht.png"><img src="assets/pusht.png" width="1338" height="672" loading="lazy" alt="Contact points trace the T’s outline. PushT success rose from 53.1% with seven tests passed to 83.1% with all nine and 92.3% with the fitted pusher."></a>
+      <figcaption>PushT planning success averaged over three Qwen3.5 runs. Revising the program took four additional model calls. From <a href="paper.pdf#page=4">Bai and Xiong</a>.</figcaption>
+    </figure>
+  </section>
+
+  <section id="compare">
+    <h2>Should we add every piece of code that passes its tests?</h2>
+    <p class="answer"><strong>Adding three more tested routines reduced average planning success from 91.8% to 88.0% across the four simulated tasks.</strong></p>
+    <figure class="example">
+      <figcaption>Planning with simulator state, averaged over three Qwen3.5 runs. Each run used five seeds and 50 starts per seed in each task.</figcaption>
+      <fieldset>
+        <legend>Which routines are available?</legend>
+        <label><input type="radio" name="routines" value="first" checked>Structural revision</label>
+        <label><input type="radio" name="routines" value="second">Add wall, chain and grasp</label>
+      </fieldset>
+      <div class="outcome" aria-live="polite" aria-atomic="true">
+        <div class="research-table" tabindex="0" role="region" aria-label="Planning success by simulated task">
+          <table>
+            <thead><tr><th scope="col">Task</th><th scope="col">Selected model</th><th scope="col">Simulator reference</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Two-room</th><td class="first">94.5%</td><td class="second">94.4%</td><td>100.0%</td></tr>
+              <tr><th scope="row">Reacher</th><td class="first">98.9%</td><td class="second">99.2%</td><td>100.0%</td></tr>
+              <tr><th scope="row">Cube</th><td class="first">81.5%</td><td class="second">78.9%</td><td>88.0%</td></tr>
+              <tr><th scope="row">PushT</th><td class="first">92.3%</td><td class="second">79.5%</td><td>96.8%</td></tr>
+              <tr><th scope="row">Mean</th><td class="first best">91.8%</td><td class="second best">88.0%</td><td>96.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="first"><b>Watch PushT.</b> With the revised contact model, the planner is within five percentage points of the simulator.</p>
+        <p class="second"><b>PushT falls to 79.5%.</b> Reacher improves slightly, but that gain doesn’t offset the losses elsewhere.</p>
+      </div>
+    </figure>
+    <p class="catch">A routine can pass synthetic tests even when the recordings give it little to learn from. Only 21 of 892 Two-room transitions touched a wall. Cube recordings omitted how far the gripper opened.</p>
+  </section>
+
+  <section id="pixels">
+    <h2>What changes when the system sees only images?</h2>
+    <p class="answer"><strong>With images for both fitting and planning, VisualPatchWorld averaged 87.6% success in one Qwen3.5 run, versus LeWM’s 85.8%.</strong></p>
+    <p class="body-copy">LeWM used its own planner. VisualPatchWorld still needed calibrated vision tools, including a Cube pose estimator calibrated on 50 episodes. These are simulated tasks.</p>
+    <p class="catch">The separate 90.8% result used simulator state during fitting and live images during planning. It averages three runs.</p>
+  </section>
+
+  <details class="research-details research-citation">
+    <summary>Citation</summary>
+    <button class="research-copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+    <pre id="bibtex" tabindex="-1">@misc{bai2026visualpatchworld,
+  title = {{VisualPatchWorld: Code LLMs as Hypothesis Generators for Executable World Models}},
+  author = {Bai, Jiaxin and Xiong, Jiaxuan},
+  year = {2026},
+  eprint = {2607.25236v2},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2607.25236v2}
+}</pre>
+  </details>
+</main>
+<footer class="research-wrap research-footer"><a href="../">HKBU KnowComp</a> / <a href="../projects/">All projects</a> / <a href="#top">Back to top</a></footer>
+</body>
+</html>

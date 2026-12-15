@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExperienceCompiler: Grounding Agent Experience in Verified Instances</title>
+  <meta name="description" content="ExperienceCompiler keeps compiled tools linked to verified agent executions, so each revision can be replayed against the tasks it learned from.">
+  <link rel="icon" href="../assets/knowcomp.png">
+  <link rel="stylesheet" href="../assets/paper.css">
+  <script src="../assets/research-citation.js" defer></script>
+  <link rel="stylesheet" href="../assets/research-page.css">
+  <script src="workbench.js" defer></script>
+</head>
+<body id="top">
+<nav class="paper-nav" aria-label="Group navigation">
+  <div>
+    <a class="brand" href="../"><img src="../assets/knowcomp.png" alt="" width="240" height="173">HKBU KnowComp</a>
+    <a href="../people/">People</a><a href="../projects/">All projects</a><a href="../publications/">Publications</a>
+  </div>
+</nav>
+<header class="paper-card" id="paper">
+  <h1><strong>ExperienceCompiler:</strong> Grounding Agent Experience in Verified Instances</h1>
+  <p class="byline"><span>Hongjun Xu<sup>1</sup></span> <span>Jiaxin Bai<sup>1</sup></span></p>
+  <p class="affiliations"><sup>1</sup>Department of Computer Science, Hong Kong Baptist University</p>
+  <nav aria-label="Paper resources">
+    <a href="https://arxiv.org/abs/2612.22033">arXiv <span aria-hidden="true">↗</span></a>
+    <a href="paper.pdf">Paper PDF <span aria-hidden="true">↗</span></a>
+    <a href="#bibtex"><span aria-hidden="true">{ }</span> BibTeX</a>
+  </nav>
+  <figure class="overview">
+    <a href="paper.pdf#page=2" aria-label="Open the introductory example in the paper">
+      <img src="assets/overview.svg" width="840" height="128" alt="Recorded calendar requests become one tool, with each original request serving as a test.">
+      <div class="stages"><span>Verified runs</span><span>Compile a tool</span><span>Replay every case</span></div>
+    </a>
+  </figure>
+</header>
+<nav class="research-nav" aria-label="Page sections"><div class="research-wrap"><a href="#top">ExperienceCompiler</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">WorkBench</a><a href="#retail">Retail</a><a href="#limits">Limits</a></div></nav>
+<main class="research-wrap">
+  <div id="abstract">
+    <p class="story-title">A tool that remembers its tests</p>
+    <p class="deck">A calendar tool can schedule meetings. Now someone wants a gap between them. How do you teach the tool that trick without breaking the calls people already use?</p>
+  </div>
+  <section id="overview" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">What should the agent save after a successful run?</h2>
+    <p class="answer"><strong>Save the request, the starting workspace, the steps the agent ran and the final state the evaluator accepted.</strong></p>
+    <p class="body-copy">A text summary might say “schedule a meeting” and leave out which calendar changed. Keeping the original workspace lets us run the same request again and check exactly what changed.</p>
+    <figure class="research-figure">
+      <a href="../assets/experiencecompiler.webp" aria-label="Open Figure 1 at full size"><img src="../assets/experiencecompiler.webp" width="1980" height="1122" alt="Three ways to reuse experience: a prose playbook, a tool from one trace, and compiled tools linked to verified executions" loading="lazy"></a>
+      <figcaption>A summary loses the workspace. A single example tests just one case. ExperienceCompiler links each tool to a family of verified runs.</figcaption>
+    </figure>
+  </section>
+  <section id="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How does the new calendar option pass the test?</h2>
+    <p class="answer"><strong>The revised tool makes the gap optional. It passes the new case and all three old ones.</strong></p>
+    <p class="body-copy">The model building the library groups similar tasks. It rejects a rewrite that makes old callers supply new arguments. Each revision has to reproduce every accepted result from a fresh copy of the starting workspace.</p>
+    <figure class="research-figure">
+        <a href="assets/fig_case.png" aria-label="Open Figure 4 at full size"><img src="assets/fig_case.png" width="1578" height="950" alt="A calendar variant adds optional parameters and passes replay; a contract-breaking rewrite is rejected" loading="lazy"></a>
+      <figcaption>The calendar revision adds two optional parameters and keeps the original parameter names.</figcaption>
+    </figure>
+    <h3 id="revision-results">How many original cases still pass?</h3>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="revision-results"><table>
+        <thead><tr><th scope="col">Library producer</th><th scope="col">First version</th><th scope="col">One-shot, same budget</th><th scope="col">Incremental revision</th></tr></thead>
+        <tbody><tr><th scope="row">GLM-5.3</th><td>28 / 47</td><td>30 / 47</td><td class="best">47 / 47</td></tr><tr><th scope="row">DeepSeek-V4-Flash</th><td>18 / 29</td><td>12 / 29</td><td class="best">29 / 29</td></tr></tbody>
+      </table></div>
+    <p class="catch">Replaying the old tasks checks compatibility. It cannot tell us how the tool handles a new request.</p>
+    <details class="research-details"><summary>How the library changes between batches</summary>
+    <figure class="research-figure">
+        <a href="assets/framework.png" aria-label="Open Figure 3 at full size"><img src="assets/framework.png" width="2816" height="1074" alt="Workflow from task execution to verified instances, clustered tools, and replay before publication" loading="lazy"></a>
+      <figcaption>The agent works with a fixed library in each batch. Only tools that pass every linked replay enter the next version.</figcaption>
+    </figure>
+    </details>
+  </section>
+  <section id="results" aria-labelledby="results-heading">
+    <h2 id="results-heading">When should the agent use the tool instead of raw code?</h2>
+    <p class="answer"><strong>On WorkBench, both Qwen models scored highest in the main comparison when a rule chose between previously recorded outcomes.</strong></p>
+    <p class="body-copy">If the nearest verified request belongs to the tool’s group, take the tool-and-examples result. Otherwise take the raw-code result. This is a post-hoc comparison, not a live router.</p>
+    <p class="catch">With DeepSeek using its own library, CRAFT leads instead. Each setting uses 276 held-out tasks, three runs each.</p>
+      <div class="research-controls" id="workbench-controls" role="group" aria-label="WorkBench model setting" hidden>
+        <button type="button" data-setting="deepseek" aria-pressed="false" aria-controls="workbench-data">DeepSeek self-transfer</button>
+        <button type="button" data-setting="qwen480" aria-pressed="true" aria-controls="workbench-data">GLM-5.3 to Qwen3-480B</button>
+        <button type="button" data-setting="qwen72" aria-pressed="false" aria-controls="workbench-data">GLM-5.3 to Qwen2.5-72B</button>
+      </div>
+      <div id="workbench-data" aria-live="polite">
+        <div class="research-table" tabindex="0" role="region" aria-label="WorkBench success rates and mean output tokens"><table>
+          <thead><tr><th scope="col">What the consumer sees</th><th scope="col" data-model="deepseek">DeepSeek self-transfer</th><th scope="col" data-model="qwen480">GLM-5.3 to Qwen3-480B</th><th scope="col" data-model="qwen72">GLM-5.3 to Qwen2.5-72B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zero-shot</th><td data-model="deepseek">35.7% <span>893 tokens</span></td><td data-model="qwen480">22.9% <span>654 tokens</span></td><td data-model="qwen72">9.1% <span>559 tokens</span></td></tr>
+            <tr><th scope="row">EC-Text: prose</th><td data-model="deepseek">36.5% <span>718 tokens</span></td><td data-model="qwen480">28.3% <span>669 tokens</span></td><td data-model="qwen72">14.4% <span>580 tokens</span></td></tr>
+            <tr><th scope="row">EC-Code: verified code</th><td data-model="deepseek">70.0% <span>537 tokens</span></td><td data-model="qwen480">80.4% <span>402 tokens</span></td><td data-model="qwen72">78.1% <span>422 tokens</span></td></tr>
+            <tr><th scope="row">EC-Tool: compiled tools</th><td data-model="deepseek">66.4% <span>349 tokens</span></td><td data-model="qwen480">78.7% <span>139 tokens</span></td><td data-model="qwen72">72.9% <span>132 tokens</span></td></tr>
+            <tr><th scope="row">EC-Full: tools and linked examples</th><td data-model="deepseek">71.6% <span>330 tokens</span></td><td data-model="qwen480">80.3% <span>142 tokens</span></td><td data-model="qwen72">78.3% <span>116 tokens</span></td></tr>
+            <tr><th scope="row">ExperienceCompiler: routed (post-hoc)</th><td data-model="deepseek">71.7% <span>404 tokens</span></td><td data-model="qwen480" class="best">84.9% <span>232 tokens</span></td><td data-model="qwen72" class="best">81.3% <span>230 tokens</span></td></tr>
+            <tr><th scope="row">CRAFT</th><td data-model="deepseek" class="best">72.1% <span>570 tokens</span></td><td data-model="qwen480">68.4% <span>462 tokens</span></td><td data-model="qwen72">54.2% <span>534 tokens</span></td></tr>
+            <tr><th scope="row">ASI</th><td data-model="deepseek">65.3% <span>272 tokens</span></td><td data-model="qwen480">75.1% <span>156 tokens</span></td><td data-model="qwen72">71.6% <span>96 tokens</span></td></tr>
+          </tbody>
+        </table></div>
+        <details class="research-details"><summary>Other baselines and shared-code diagnostic</summary>
+          <div class="research-table" tabindex="0" role="region" aria-label="Additional WorkBench methods"><table>
+            <thead><tr><th scope="col">Method</th><th scope="col" data-model="deepseek">DeepSeek self-transfer</th><th scope="col" data-model="qwen480">GLM-5.3 to Qwen3-480B</th><th scope="col" data-model="qwen72">GLM-5.3 to Qwen2.5-72B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Precedent-Text</th><td data-model="deepseek">35.7% <span>780 tokens</span></td><td data-model="qwen480">25.6% <span>685 tokens</span></td><td data-model="qwen72">9.3% <span>615 tokens</span></td></tr>
+              <tr><th scope="row">AWM</th><td data-model="deepseek">43.5% <span>639 tokens</span></td><td data-model="qwen480">45.8% <span>660 tokens</span></td><td data-model="qwen72">11.7% <span>745 tokens</span></td></tr>
+              <tr><th scope="row">ReasoningBank</th><td data-model="deepseek">39.1% <span>698 tokens</span></td><td data-model="qwen480">29.7% <span>716 tokens</span></td><td data-model="qwen72">8.8% <span>723 tokens</span></td></tr>
+              <tr><th scope="row">Trace2Skill</th><td data-model="deepseek">57.1% <span>1,013 tokens</span></td><td data-model="qwen480">26.6% <span>545 tokens</span></td><td data-model="qwen72">19.3% <span>733 tokens</span></td></tr>
+              <tr><th scope="row">ExpeL-Insights</th><td data-model="deepseek">65.5% <span>551 tokens</span></td><td data-model="qwen480">34.2% <span>705 tokens</span></td><td data-model="qwen72">10.5% <span>698 tokens</span></td></tr>
+              <tr><th scope="row">ExpeL</th><td data-model="deepseek">60.4% <span>599 tokens</span></td><td data-model="qwen480">52.9% <span>509 tokens</span></td><td data-model="qwen72">32.1% <span>453 tokens</span></td></tr>
+              <tr><th scope="row">ACE (frozen)</th><td data-model="deepseek">51.8% <span>740 tokens</span></td><td data-model="qwen480">34.9% <span>699 tokens</span></td><td data-model="qwen72">17.9% <span>688 tokens</span></td></tr>
+              <tr><th scope="row">LATM</th><td data-model="deepseek">40.7% <span>589 tokens</span></td><td data-model="qwen480">53.7% <span>283 tokens</span></td><td data-model="qwen72">56.0% <span>245 tokens</span></td></tr>
+              <tr><th scope="row">SKILL-DISCO</th><td data-model="deepseek">66.3% <span>381 tokens</span></td><td data-model="qwen480">67.8% <span>214 tokens</span></td><td data-model="qwen72">65.9% <span>165 tokens</span></td></tr>
+              <tr><th scope="row">Code, shared (diagnostic)</th><td data-model="deepseek">74.2% <span>483 tokens</span></td><td data-model="qwen480">81.2% <span>439 tokens</span></td><td data-model="qwen72">82.1% <span>439 tokens</span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="research-note">The diagnostic reads the top three examples from the compiled store without calling its tools. The paper excludes it from the main ranking.</p>
+        </details>
+      </div>
+    <p class="research-note">Success rate and mean output tokens per trial. Shading marks the best main result for each model.</p>
+  </section>
+  <section id="cost" aria-labelledby="cost-heading">
+    <h2 id="cost-heading">Does a shorter answer cost less?</h2>
+    <p class="answer"><strong>Tools with examples cut output length, but building and testing the library cost more than reusing code in all three settings.</strong></p>
+    <p class="body-copy">With GLM-5.3’s library, Qwen3-480B averaged 402 output tokens with raw code and 142 with tools plus examples. Success barely changed: 80.4% and 80.3%.</p>
+      <details class="research-details"><summary>What the shorter outputs cost in dollars</summary>
+        <div class="research-table" tabindex="0" role="region" aria-label="Total WorkBench library and evaluation cost"><table>
+          <thead><tr><th scope="col">Model setting</th><th scope="col">EC-Code</th><th scope="col">EC-Full</th></tr></thead>
+          <tbody><tr><th scope="row">DeepSeek-V4-Flash self-transfer</th><td>$0.324</td><td>$0.471</td></tr><tr><th scope="row">GLM-5.3 to Qwen3-480B</th><td>$1.282</td><td>$2.126</td></tr><tr><th scope="row">GLM-5.3 to Qwen2.5-72B</th><td>$2.229</td><td>$3.271</td></tr></tbody>
+        </table></div>
+        <p class="research-note"><a href="paper.pdf#page=25">Table 11</a>. Reported spend for building the library and running 828 test trials, not an estimate of savings at another usage volume.</p>
+      </details>
+    <figure class="research-figure">
+        <a href="assets/fig_methods_pareto.png" aria-label="Open Figure 5 at full size"><img src="assets/fig_methods_pareto.png" width="1368" height="495" alt="WorkBench accuracy plotted against mean completion tokens for each producer and consumer setting" loading="lazy"></a>
+      <figcaption>The horizontal axis runs from more output tokens to fewer on a logarithmic scale. It does not measure dollars.</figcaption>
+    </figure>
+  </section>
+  <section id="errors" aria-labelledby="errors-heading">
+    <h2 id="errors-heading">What if the tool runs but changes the wrong data?</h2>
+    <p class="answer"><strong>On Qwen2.5-72B, 131 of 180 failures with tools and linked examples finished without an exception.</strong></p>
+    <p class="body-copy">Sometimes the agent called the right tool with the wrong arguments. Other times the tool didn’t fit the task. Checking the final workspace catches both mistakes.</p>
+      <div class="research-table" tabindex="0" role="region" aria-labelledby="errors-heading"><table>
+        <thead><tr><th scope="col">Qwen2.5-72B condition</th><th scope="col">Wrong-state reused trials</th></tr></thead>
+        <tbody><tr><th scope="row">EC-Full</th><td>131</td></tr><tr><th scope="row">ExperienceCompiler, post-hoc routing</th><td>70</td></tr></tbody>
+      </table></div>
+    <p class="research-note">Each condition covers 828 WorkBench trials.</p>
+  </section>
+  <section id="retail" aria-labelledby="retail-heading">
+    <h2 id="retail-heading">Can a tool tell when to refuse a request?</h2>
+    <p class="answer"><strong>Checking the order at call time helped DeepSeek, but Qwen2.5-72B still did slightly better with raw code.</strong></p>
+    <p class="body-copy">In τ²-bench retail, the first message may not identify the order. The tool checks the live order before writing. It can block an exchange on a pending order and let the agent continue with simpler tools.</p>
+      <div class="research-table" tabindex="0" role="region" aria-label="Retail database success and false success claims"><table>
+        <thead><tr><th scope="col">Condition (11 primitive tools)</th><th scope="col">DeepSeek self-transfer</th><th scope="col">GLM-5.3 to Qwen2.5-72B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Zero-shot (primitive tools)</th><td>55.8% <span>45 false claims</span></td><td>26.7% <span>64 false claims</span></td></tr>
+          <tr><th scope="row">EC-Code (visible from turn one)</th><td>62.5% <span>39 false claims</span></td><td class="best">35.0% <span>64 false claims</span></td></tr>
+          <tr><th scope="row">EC-Tool</th><td>70.8% <span>30 false claims</span></td><td>23.3% <span>73 false claims</span></td></tr>
+          <tr><th scope="row">EC-Full</th><td>68.3% <span>32 false claims</span></td><td>25.8% <span>75 false claims</span></td></tr>
+          <tr><th scope="row">ExperienceCompiler (runtime checks)</th><td class="best">78.3% <span>20 false claims</span></td><td>34.2% <span>65 false claims</span></td></tr>
+        </tbody>
+      </table></div>
+    <p class="research-note">Database success on 40 tasks run three times. A false claim means the agent reported success on a failed trial. With 16 tools instead of 11, DeepSeek zero-shot scores 90.8% in a separate setting.</p>
+    <p class="catch">A check can block the wrong exchange. It can’t teach an agent when to ask for confirmation.</p>
+  </section>
+  <section id="limits" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">Where does replay stop working?</h2>
+    <p class="answer"><strong>The workspace must be easy to reset and the result possible to verify independently.</strong></p>
+    <p class="body-copy">If a tool sends a real email or makes an irreversible change, replay needs a simulator or a safe way to undo the change.</p>
+      <details class="research-details research-citation"><summary>Citation</summary>
+        <button class="research-copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+        <pre id="bibtex">@misc{xu2026experiencecompiler,
+  title = {ExperienceCompiler: Grounding Agent Experience in Verified Instances},
+  author = {Xu, Hongjun and Bai, Jiaxin},
+  year = {2026},
+  eprint = {2612.22033},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2612.22033}
+}</pre>
+      </details>
+  </section>
+</main>
+<footer class="research-wrap research-footer"><a href="../">HKBU KnowComp</a> / <a href="../projects/">All projects</a> / <a href="#top">Back to top</a></footer>
+</body>
+</html>

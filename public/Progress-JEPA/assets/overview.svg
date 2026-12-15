@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 128" role="img" aria-labelledby="title desc">
+  <title id="title">From demonstrations to a planning objective</title>
+  <desc id="desc">Three frames from a demonstration establish a time order. The model learns a directed cost that can rank imagined paths through a doorway.</desc>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#214779" stroke-width="3" fill="none">
+    <path stroke="#647ca2" d="M236 64h90m-10-9 10 9-10 9M516 64h90m-10-9 10 9-10 9"/>
+    <rect x="64" y="13" width="102" height="74" rx="7" fill="#b7cdf8"/>
+    <rect x="85" y="26" width="102" height="74" rx="7" fill="#e3eeff"/>
+    <rect x="106" y="39" width="102" height="74" rx="7" fill="#f8fbff"/>
+    <path d="M155 40v17m0 23v32" stroke-width="5"/>
+    <circle cx="127" cy="86" r="7" fill="#326dda"/>
+    <path d="M174 64l9-9 9 9-9 9Z" fill="#138174"/>
+    <path d="M362 46h116l-12-11m12 11-12 11M478 84H362l12-11m-12 11 12 11" stroke-width="4" stroke="#326dda"/>
+    <path d="M471 84h-92" stroke="#fff" stroke-dasharray="6 9" stroke-width="5"/>
+    <circle cx="361" cy="46" r="13" fill="#c9ddff"/>
+    <circle cx="479" cy="84" r="13" fill="#c3ede8"/>
+    <rect x="625" y="13" width="146" height="101" rx="8" fill="#e6f1ff"/>
+    <path d="M699 15v11m0 33v54" stroke-width="6"/>
+    <path d="M653 87l34-44h30l33 42" stroke="#117568" stroke-width="4"/>
+    <path d="M653 87h35" stroke="#a44222" stroke-dasharray="4 6"/>
+    <circle cx="653" cy="87" r="8" fill="#326dda"/>
+    <path d="M739 85l11-11 11 11-11 11Z" fill="#138174"/>
+  </g>
+</svg>

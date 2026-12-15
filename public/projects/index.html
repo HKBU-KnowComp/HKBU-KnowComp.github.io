@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects | HKBU KnowComp</title>
+  <meta name="description" content="Explore research on world models, planning, knowledge and AI agents at HKBU KnowComp.">
+  <link rel="icon" href="../assets/knowcomp.png">
+  <link rel="preload" href="../assets/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="shell">
+      <a class="brand" href="../"><img src="../assets/knowcomp.png" alt="" width="240" height="173">HKBU KnowComp</a>
+      <nav class="primary" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../people/">People</a>
+        <a href="../projects/" aria-current="page">Projects</a>
+        <a href="../publications/">Publications</a>
+        <a href="../people/#join">Join Us</a>
+      </nav>
+      <a class="github" href="https://github.com/HKBU-KnowComp">GitHub</a>
+    </div>
+  </header>
+  <main>
+    <div class="subhero">
+      <div class="shell">
+        <p class="label">HKBU KnowComp</p>
+        <h1>Projects</h1>
+        <p>How can agents learn the rules of an environment and use past experience to make better decisions?</p>
+      </div>
+    </div>
+    <div class="shell section projects">
+      <article class="spotlight" id="visualpatchworld">
+        <a class="figure-link" href="../assets/visualpatchworld.webp" aria-label="View VisualPatchWorld Figure 1 at full size"><img src="../assets/visualpatchworld.webp" alt="Shared agent–environment loop for neural models, VisualPatchWorld and hand-built simulators." width="1612" height="1460"></a>
+        <div class="spotlight-copy">
+          <p class="spotlight-label">Research spotlight <span class="accepted">Accepted</span></p>
+          <h2><a href="../VisualPatchWorld/">VisualPatchWorld</a></h2>
+          <p>Can a program predict the arc of a robot arm or how a block turns when pushed? VisualPatchWorld tests competing explanations against recorded movements.</p>
+          <div class="links"><a class="go" href="../VisualPatchWorld/">Project page</a><a href="../VisualPatchWorld/#compare">Compare models</a><a href="../VisualPatchWorld/paper.pdf">Paper (PDF)</a><a href="https://github.com/HKBU-KnowComp/VisualPatchWorld">Code</a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="figure-link" href="../assets/patchworld.webp" aria-label="View PatchWorld Figure 1 at full size"><img src="../assets/patchworld.webp" width="1980" height="912" alt="A cabinet example shows how two rules can fit the same action log but make different predictions."></a>
+        <div>
+          <h2><a href="../PatchWorld/">PatchWorld</a></h2>
+          <p>A language model writes a Python simulator from logs of actions and replies. When a predicted move contradicts a recorded one, PatchWorld uses the mismatch to repair the program.</p>
+          <div class="links"><a class="go" href="../PatchWorld/">Project page</a><a href="../PatchWorld/#demo">Maze replay</a><a href="../PatchWorld/PatchWorld.pdf">Paper (PDF)</a><a href="https://github.com/HKBU-KnowComp/PatchWorld">Code</a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="figure-link" href="../assets/experiencecompiler.webp" aria-label="View ExperienceCompiler Figure 1 at full size"><img src="../assets/experiencecompiler.webp" width="1980" height="1122" loading="lazy" alt="Comparison of textual playbooks, single-trace tools and tools linked to verified runs."></a>
+        <div>
+          <h2><a href="../ExperienceCompiler/">ExperienceCompiler</a></h2>
+          <p>A scheduling tool needs a new option. Will it still handle old requests? ExperienceCompiler keeps each tool linked to the verified runs it came from and replays them before accepting an update.</p>
+          <div class="links"><a class="go" href="../ExperienceCompiler/">Project page</a><a href="../ExperienceCompiler/#results">Compare models</a><a href="https://arxiv.org/abs/2612.22033">arXiv</a><a href="../ExperienceCompiler/paper.pdf">Paper (PDF)</a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="figure-link" href="../assets/mosaicpfn.webp" aria-label="View MosaicPFN Figure 1 at full size"><img src="../assets/mosaicpfn.webp" width="1980" height="1418" loading="lazy" alt="One coupled dial and lamp step represented by a neural model, a program and local tables."></a>
+        <div>
+          <h2><a href="../MosaicPFN/">MosaicPFN</a></h2>
+          <p>MosaicPFN describes each object’s behavior in a table. A single pretrained network fills in missing rows and uses them to predict what happens when the objects are connected in a new way.</p>
+          <div class="links"><a class="go" href="../MosaicPFN/">Project page</a><a href="../MosaicPFN/#stream-memory">Explore memory use</a><a href="../MosaicPFN/MosaicPFN.pdf">Paper (PDF)</a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <a class="figure-link" href="../assets/progress-jepa.webp" aria-label="View Progress-JEPA Figure 2 at full size"><img src="../assets/progress-jepa.webp" width="1980" height="983" alt="Progress-JEPA training and latent model predictive control pipeline." loading="lazy"></a>
+        <div>
+          <h2><a href="../Progress-JEPA/">Progress-JEPA</a></h2>
+          <p>A model learns how much progress an action makes from the order of events in a demonstration. Compare how it ranks plans for navigating a room and pushing a block.</p>
+          <div class="links"><a class="go" href="../Progress-JEPA/">Project page</a><a href="../Progress-JEPA/#compare">Compare scores</a><a href="../Progress-JEPA/paper.pdf">Paper (PDF)</a><a href="https://github.com/HKBU-KnowComp/Progress-JEPA">Code</a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <a href="../OperationalGrounding/" aria-label="Explore the operational grounding survey"><img src="../assets/operational-grounding.webp" width="1320" height="582" alt="" loading="lazy"></a>
+        <div>
+          <h2><a href="../OperationalGrounding/">Operational Grounding</a></h2>
+          <p>How do agents know which actions a policy allows? This survey examines 32 methods for turning enterprise documents into rules, workflows and permissions.</p>
+          <div class="links"><a class="go" href="../OperationalGrounding/">Survey page</a><a href="../OperationalGrounding/#claim">Insurance example</a><a href="../OperationalGrounding/paper.pdf">Paper (PDF)</a><a href="https://github.com/HKBU-KnowComp/awesome-operational-grounding">Reading list</a></div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="shell bottom">
+      <div><strong>HKBU KnowComp</strong><a href="https://www.comp.hkbu.edu.hk/">Department of Computer Science</a> · <a href="https://www.hkbu.edu.hk/">Hong Kong Baptist University</a></div>
+      <div class="links"><a href="../people/#join">Contact</a><a href="https://github.com/HKBU-KnowComp">GitHub</a><a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a></div>
+    </div>
+  </footer>
+</body>
+</html>

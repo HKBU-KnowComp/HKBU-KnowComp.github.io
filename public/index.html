@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HKBU KnowComp | Knowledge Computation Group</title>
+  <meta name="description" content="The Knowledge Computation Group at Hong Kong Baptist University studies knowledge graphs, reasoning, world models and AI agents. Explore our projects, papers and team.">
+  <link rel="icon" href="assets/knowcomp.png">
+  <link rel="preload" href="assets/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="shell">
+      <a class="brand" href="./"><img src="assets/knowcomp.png" alt="" width="240" height="173">HKBU KnowComp</a>
+      <nav class="primary" aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="people/">People</a>
+        <a href="projects/">Projects</a>
+        <a href="publications/">Publications</a>
+        <a href="people/#join">Join Us</a>
+      </nav>
+      <a class="github" href="https://github.com/HKBU-KnowComp">GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="group">
+      <div class="shell">
+        <p class="label">Hong Kong Baptist University</p>
+        <h1 id="group">Knowledge<br><span>Computation Group</span></h1>
+        <p class="intro">We study how AI systems represent knowledge, reason over graphs, and learn from experience to plan their next actions.</p>
+        <div class="actions">
+          <a class="btn main" href="projects/">Explore Projects</a>
+          <a class="btn" href="people/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V20M16 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg>Meet the Team</a>
+        </div>
+      </div>
+    </section>
+    <section class="shell section" aria-labelledby="featured">
+      <div class="heading">
+        <h2 id="featured">Featured Projects</h2>
+        <a class="go" href="projects/">View all<span>projects</span></a>
+      </div>
+      <article class="spotlight">
+        <a class="figure-link" href="assets/visualpatchworld.webp" aria-label="View VisualPatchWorld Figure 1 at full size"><img src="assets/visualpatchworld.webp" alt="VisualPatchWorld uses code to model the same agent–environment loop as neural models and hand-built simulators." width="1612" height="1460"></a>
+        <div class="spotlight-copy">
+          <p class="spotlight-label">Research spotlight <span class="accepted">Accepted</span></p>
+          <h3><a href="VisualPatchWorld/">VisualPatchWorld</a></h3>
+          <p>How can a robot predict what happens when it pushes a block? VisualPatchWorld asks a language model for several possible programs, then tests their predictions against recorded movements.</p>
+          <div class="links"><a class="go" href="VisualPatchWorld/">Explore project</a><a href="VisualPatchWorld/paper.pdf">Paper (PDF)</a><a href="https://github.com/HKBU-KnowComp/VisualPatchWorld">Code</a></div>
+        </div>
+      </article>
+      <div class="cards">
+        <a class="card" href="PatchWorld/">
+          <img src="assets/patchworld.webp" alt="" width="1980" height="912" loading="lazy">
+          <div class="card-info"><h3>PatchWorld</h3><p>Build a Python simulator from an agent’s past moves, then replay its mistakes to fix the rules.</p></div>
+        </a>
+        <a class="card" href="ExperienceCompiler/">
+          <img src="assets/experiencecompiler.webp" alt="" width="1980" height="1122" loading="lazy">
+          <div class="card-info"><h3>ExperienceCompiler</h3><p>Turn successful agent runs into reusable tools and keep the original tasks as tests for every revision.</p></div>
+        </a>
+        <a class="card" href="MosaicPFN/">
+          <img src="assets/mosaicpfn.webp" alt="" width="1980" height="1418" loading="lazy">
+          <div class="card-info"><h3>MosaicPFN</h3><p>Infer how objects behave from partial observations and reuse those rules in a new environment.</p></div>
+        </a>
+      </div>
+    </section>
+    <section class="shell section" aria-labelledby="news">
+      <div class="heading"><h2 id="news">News</h2></div>
+      <ul class="news">
+        <li><time datetime="2026-12">Dec 2026</time><p><a href="https://arxiv.org/abs/2612.22033">ExperienceCompiler</a> is now on arXiv. See how a scheduling tool learns a new option while keeping old calls working.</p></li>
+        <li><time datetime="2026-11">Nov 2026</time><p>Jiaxin Bai gave a seminar on <a href="https://bjx.fun/p/invited-talk-at-hkustgz-ai-seminar-world-models-for-planning/">world models for planning</a> at HKUST (Guangzhou).</p></li>
+        <li><time datetime="2026-07">Jul 2026</time><p>Two new preprints explore visual planning: <a href="VisualPatchWorld/">VisualPatchWorld</a> and <a href="Progress-JEPA/">Progress-JEPA</a>.</p></li>
+        <li><time datetime="2026-05">May 2026</time><p>We released the <a href="https://arxiv.org/abs/2605.30880">PatchWorld preprint</a>. Try the <a href="PatchWorld/#demo">interactive maze replay</a> to compare the simulator’s predictions with the agent’s observations.</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="shell bottom">
+      <div><strong>HKBU KnowComp</strong><a href="https://www.comp.hkbu.edu.hk/">Department of Computer Science</a> · <a href="https://www.hkbu.edu.hk/">Hong Kong Baptist University</a></div>
+      <div class="links"><a href="people/#join">Contact</a><a href="https://github.com/HKBU-KnowComp">GitHub</a><a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control</title>
+  <meta name="description" content="How does a planner rank imagined futures? Compare a learned time score and feature distance on four tasks.">
+  <link rel="icon" href="../assets/knowcomp.png">
+  <link rel="stylesheet" href="../assets/paper.css">
+  <script src="../assets/research-citation.js" defer></script>
+  <link rel="stylesheet" href="../assets/research-page.css">
+  <link rel="stylesheet" href="../assets/paper-demo.css">
+</head>
+<body id="top">
+<nav class="paper-nav" aria-label="Group navigation">
+  <div>
+    <a class="brand" href="../"><img src="../assets/knowcomp.png" alt="" width="240" height="173">HKBU KnowComp</a>
+    <a href="../people/">People</a><a href="../projects/">All projects</a><a href="../publications/">Publications</a>
+  </div>
+</nav>
+<header class="paper-card" id="paper">
+  <h1><strong>Progress-JEPA:</strong> Plan-Aware Representation Learning for Latent World Model Predictive Control</h1>
+  <p class="byline"><span>Jiaxin Bai<sup>1</sup></span> <span>Jiaxuan Xiong<sup>1</sup></span></p>
+  <p class="affiliations"><span><sup>1</sup>Hong Kong Baptist University, Hong Kong, China</span></p>
+  <nav aria-label="Paper resources">
+    <a href="paper.pdf">Paper PDF <span aria-hidden="true">↗</span></a>
+    <a href="https://arxiv.org/abs/2607.25337v4">arXiv <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/HKBU-KnowComp/Progress-JEPA">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#bibtex"><span aria-hidden="true">{ }</span> BibTeX</a>
+  </nav>
+  <figure class="overview">
+    <a href="paper.pdf#page=4" aria-label="Open the full overview in the paper">
+      <img src="assets/overview.svg" width="840" height="128" alt="A model uses the order of frames to learn a directed score for planning.">
+      <div class="stages"><span>Watch a demonstration</span><span>Learn time gaps</span><span>Rank future paths</span></div>
+    </a>
+  </figure>
+</header>
+<nav class="research-nav" aria-label="Page sections"><div class="research-wrap"><a href="#top">Progress-JEPA</a><a href="#training">Training</a><a href="#compare">Compare scores</a><a href="#contact">Push-T</a><a href="#results">Results</a></div></nav>
+<main class="research-wrap">
+  <p class="story-title">Which move gets you closer?</p>
+  <p class="deck">Your destination is on the other side of a wall. Walking straight toward it shrinks the gap on a map, but walking toward the door gets you there sooner. Can a world model learn that distinction by watching someone else move?</p>
+
+  <section id="training">
+    <h2>Where does the model get a sense of progress?</h2>
+    <p class="answer"><strong>It counts the steps between two frames in a demonstration and learns to estimate that gap in the forward direction.</strong></p>
+    <p class="body-copy">The recordings need no reward labels. During training, the model also predicts five steps ahead, as far as its planner looks. A demonstration may include a detour, so the recorded gap isn’t necessarily the shortest route.</p>
+  </section>
+
+  <section id="compare">
+    <h2>Should the planner always choose the shortest predicted time?</h2>
+    <p class="answer"><strong>The learned time score worked better for navigation. For pushing a block, distance between the model’s representations worked better.</strong></p>
+    <p class="body-copy">The researchers kept the trained model, starting episodes and planning budget fixed within each task. They changed only how the planner ranked imagined futures. Switch the scoring rule and compare the four tasks.</p>
+    <figure class="example">
+      <figcaption>Progress-JEPA success on the same 50 episodes per task, averaged across ten planning seeds.</figcaption>
+      <fieldset>
+        <legend>How should the planner rank a future?</legend>
+        <label><input type="radio" name="score" value="first" checked>Estimated time to goal</label>
+        <label><input type="radio" name="score" value="second">Distance in feature space</label>
+      </fieldset>
+      <div class="outcome" aria-live="polite" aria-atomic="true">
+        <div class="research-table" tabindex="0" role="region" aria-label="Success rate by planning score">
+          <table>
+            <thead><tr><th scope="col">Task</th><th scope="col" class="first">Time score</th><th scope="col" class="second">Feature distance</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Two-Room</th><td class="first">100.0%</td><td class="second">99.0%</td></tr>
+              <tr><th scope="row">Reacher</th><td class="first">97.0%</td><td class="second">95.0%</td></tr>
+              <tr><th scope="row">Push-T</th><td class="first">69.0%</td><td class="second">86.0%</td></tr>
+              <tr><th scope="row">OGB-Cube</th><td class="first">77.0%</td><td class="second">82.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="first"><b>Two-Room reaches 100%.</b> The time score also leads on Reacher. On Push-T it solves only 69% of episodes.</p>
+        <p class="second"><b>Push-T reaches 86%.</b> The same model now solves more manipulation tasks, but drops slightly on both navigation tasks.</p>
+      </div>
+    </figure>
+    <details class="research-details">
+      <summary>See both scores and a blend side by side</summary>
+      <figure class="research-figure">
+        <a href="assets/planning.png"><img src="assets/planning.png" width="1240" height="865" loading="lazy" alt="The blended score reaches 83.4% on Push-T and 81.2% on OGB-Cube, below feature distance alone on both tasks."></a>
+        <figcaption>Blue: time score. Gray: feature distance. Orange: a blend with 10% weight on feature distance. From <a href="paper.pdf#page=7">Bai and Xiong</a>.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section id="contact">
+    <h2>Where did the time score go wrong on Push-T?</h2>
+    <p class="answer"><strong>It ranked time gaps more accurately, yet most failures came after the pusher had already touched the block.</strong></p>
+    <p class="body-copy">Getting close is only part of the job. The pusher must stay on the right side of the T to turn it into place. A separate analysis counted failed episodes before and after contact.</p>
+    <div class="research-table" tabindex="0" role="region" aria-label="Average failures in 50 Push-T episodes by contact phase">
+      <table>
+        <thead><tr><th scope="col">Planning score</th><th scope="col">Before contact</th><th scope="col">After contact</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Estimated time</th><td>1.3</td><td>14.3</td></tr>
+          <tr><th scope="row">Feature distance</th><td>0.0</td><td>6.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="research-note">Average failures per 50 episodes across three planning seeds. This smaller diagnostic used one fixed model.</p>
+    <p class="catch">These counts show when the planner failed. They cannot establish why it chose the wrong action.</p>
+  </section>
+
+  <section id="results">
+    <h2>Is time still useful when the planner ignores the clock?</h2>
+    <p class="answer"><strong>On OGB-Cube, Progress-JEPA reached 82.2% versus LeWM’s 68.0% with both planners using feature distance.</strong></p>
+    <p class="body-copy">Learning time gaps also changes how the model represents a scene. The authors used that representation on all four tasks, but used the time score directly only for Two-Room and Reacher.</p>
+    <div class="research-table" tabindex="0" role="region" aria-label="Task success under the authors’ selected scoring rules">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">LeWM</th><th scope="col">RC-aux</th><th scope="col">Progress-JEPA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Two-Room</th><td>97.4%</td><td>98.6%</td><td>100.0%</td></tr>
+          <tr><th scope="row">Reacher</th><td>96.0%</td><td>96.8%</td><td>97.0%</td></tr>
+          <tr><th scope="row">Push-T</th><td>83.6%</td><td>81.4%</td><td>86.0%</td></tr>
+          <tr><th scope="row">OGB-Cube</th><td>68.0%</td><td>81.6%</td><td>82.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="catch">Each entry averages ten planning seeds for one trained model. The small differences from RC-aux on Reacher and OGB-Cube may vary with training.</p>
+  </section>
+
+  <details class="research-details research-citation">
+    <summary>Citation</summary>
+    <button class="research-copy" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+    <pre id="bibtex" tabindex="-1">@misc{bai2026progressjepa,
+  title = {{Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control}},
+  author = {Bai, Jiaxin and Xiong, Jiaxuan},
+  year = {2026},
+  eprint = {2607.25337v4},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2607.25337v4}
+}</pre>
+  </details>
+</main>
+<footer class="research-wrap research-footer"><a href="../">HKBU KnowComp</a> / <a href="../projects/">All projects</a> / <a href="#top">Back to top</a></footer>
+</body>
+</html>
