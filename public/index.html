@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>HKBU KnowComp | Knowledge Computation Group</title>
-  <meta name="description" content="The Knowledge Computation Group at Hong Kong Baptist University studies knowledge graphs, reasoning, world models and AI agents. Explore our projects, papers and team.">
+  <meta name="description" content="The Knowledge Computation Group at Hong Kong Baptist University studies executable and latent world models, agent experience grounding, neural graph databases, and knowledge graph reasoning.">
   <link rel="icon" href="assets/knowcomp.png">
   <link rel="preload" href="assets/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -28,58 +28,318 @@
   <main>
     <section class="hero" aria-labelledby="group">
       <div class="shell">
-        <p class="label">Hong Kong Baptist University</p>
+        <div class="hero-top">
+          <p class="label">Hong Kong Baptist University</p>
+          <a class="notice-pill" href="people/#join">Recruiting PhD students &amp; collaborators</a>
+        </div>
         <h1 id="group">Knowledge<br><span>Computation Group</span></h1>
-        <p class="intro">We study how AI systems represent knowledge, reason over graphs, and learn from experience to plan their next actions.</p>
+        <p class="intro">We build structured representations of the world—from executable and latent world models to neural graph databases—so AI agents can reason reliably and plan from experience.</p>
         <div class="actions">
           <a class="btn main" href="projects/">Explore Projects</a>
+          <a class="btn" href="publications/">Publications</a>
           <a class="btn" href="people/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V20M16 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg>Meet the Team</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>PI</strong> <a href="https://bjx.fun/">Prof. Jiaxin Bai</a></span>
+          <span><strong>Affiliation</strong> Dept. of Computer Science, HKBU</span>
+          <span><strong>Focus</strong> World Models · AI Agents · Neural Graph DBs · Knowledge Graphs</span>
         </div>
       </div>
     </section>
+
+    <section class="band section" aria-labelledby="research-themes">
+      <div class="shell">
+        <div class="heading">
+          <div class="heading-lead">
+            <h2 id="research-themes">Research Pillars</h2>
+            <p>Our research connects the full lifecycle of structured knowledge in AI systems: constructing it from observations, storing and querying it neurally, and executing it to plan.</p>
+          </div>
+          <a class="go" href="publications/">All<span>publications</span></a>
+        </div>
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num" aria-hidden="true">01</span>
+              <h3>Executable &amp; Latent World Models</h3>
+            </div>
+            <p>Inducing inspectable Python simulators, portable behavioral operator tables, and plan-aware latent representations so agents can forecast dynamics and rank candidate plans.</p>
+            <div class="tag-row">
+              <a class="pill-link" href="Progress-JEPA/">Progress-JEPA</a>
+              <a class="pill-link" href="PatchWorld/">PatchWorld</a>
+              <a class="pill-link" href="VisualPatchWorld/">VisualPatchWorld</a>
+              <a class="pill-link" href="MosaicPFN/">MosaicPFN</a>
+            </div>
+          </article>
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num" aria-hidden="true">02</span>
+              <h3>Agent Experience &amp; Operational Grounding</h3>
+            </div>
+            <p>Compiling verified agent runs into test-backed reusable tools and automating the schemas, constraints, workflows, and policies required to deploy enterprise agents safely.</p>
+            <div class="tag-row">
+              <a class="pill-link" href="ExperienceCompiler/">ExperienceCompiler</a>
+              <a class="pill-link" href="OperationalGrounding/">Operational Grounding</a>
+              <a class="pill-link" href="https://github.com/HKBU-KnowComp/awesome-operational-grounding">Reading List</a>
+            </div>
+          </article>
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num" aria-hidden="true">03</span>
+              <h3>Neural Graph Databases</h3>
+            </div>
+            <p>Designing graph data management systems that pair database semantics with neural reasoning—scaling training, benchmarking dynamic noisy graphs, and protecting privacy.</p>
+            <div class="tag-row">
+              <a class="pill-link" href="publications/#ngdb-zoo">NGDB-Zoo (NeurIPS ’26)</a>
+              <a class="pill-link" href="publications/#ngdbench">NGDBench (EMNLP ’26)</a>
+              <a class="pill-link" href="https://arxiv.org/abs/2501.14224">Agentic NGDBs</a>
+            </div>
+          </article>
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num" aria-hidden="true">04</span>
+              <h3>Knowledge Graph Construction &amp; Reasoning</h3>
+            </div>
+            <p>Building web-scale graphs through dynamic schema induction and reinforcement learning, and developing complex logical and abductive reasoning algorithms over structured knowledge.</p>
+            <div class="tag-row">
+              <a class="pill-link" href="publications/#autoschemakg">AutoSchemaKG (ACL ’26)</a>
+              <a class="pill-link" href="publications/#autograph-r1">AutoGraph-R1 (ACL ’26)</a>
+              <a class="pill-link" href="https://bjx.fun/selected-publication/">Archive on bjx.fun</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="shell section" aria-labelledby="featured">
       <div class="heading">
-        <h2 id="featured">Featured Projects</h2>
+        <h2 id="featured">Featured Projects &amp; Interactive Demos</h2>
         <a class="go" href="projects/">View all<span>projects</span></a>
       </div>
       <article class="spotlight">
         <a class="figure-link" href="assets/progress-jepa.webp" aria-label="View Progress-JEPA Figure 2 at full size"><img src="assets/progress-jepa.webp" alt="Progress-JEPA learns from demonstration frames and uses the trained model to rank possible plans." width="1980" height="983"></a>
         <div class="spotlight-copy">
-          <p class="spotlight-label">Research spotlight <span class="accepted">Accepted</span></p>
+          <p class="spotlight-label">Research spotlight <span class="accepted">Accepted</span> <span class="tag">Latent World Models</span></p>
           <h3><a href="Progress-JEPA/">Progress-JEPA</a></h3>
-          <p>When a wall blocks the way, a step toward the door can take you farther from your goal. Progress-JEPA learns from demonstrations to estimate how many steps remain.</p>
-          <div class="links"><a class="go" href="Progress-JEPA/">Explore project</a><a href="Progress-JEPA/paper.pdf">Paper (PDF)</a><a href="https://github.com/HKBU-KnowComp/Progress-JEPA">Code</a></div>
+          <p class="authors">Jiaxin Bai, Jiaxuan Xiong</p>
+          <p>When a wall blocks the way, a step toward the door can take you farther from your goal. Progress-JEPA learns from demonstration order to estimate remaining steps and shape latent representations for MPC planning.</p>
+          <div class="links">
+            <a class="go" href="Progress-JEPA/">Explore project</a>
+            <a href="Progress-JEPA/#compare">Compare scores</a>
+            <a href="Progress-JEPA/paper.pdf">Paper (PDF)</a>
+            <a href="https://github.com/HKBU-KnowComp/Progress-JEPA">Code</a>
+          </div>
         </div>
       </article>
       <div class="cards">
-        <a class="card" href="PatchWorld/">
-          <img src="assets/patchworld.webp" alt="" width="1980" height="912" loading="lazy">
-          <div class="card-info"><h3>PatchWorld</h3><p>Build a Python simulator from an agent’s past moves, then replay its mistakes to fix the rules.</p></div>
-        </a>
-        <a class="card" href="ExperienceCompiler/">
-          <img src="assets/experiencecompiler.webp" alt="" width="1980" height="1122" loading="lazy">
-          <div class="card-info"><h3>ExperienceCompiler</h3><p>Turn successful agent runs into reusable tools and keep the original tasks as tests for every revision.</p></div>
-        </a>
-        <a class="card" href="MosaicPFN/">
-          <img src="assets/mosaicpfn.webp" alt="" width="2074" height="1491" loading="lazy">
-          <div class="card-info"><h3>MosaicPFN</h3><p>Learn an object’s rule from partial observations, then give its table to a new layout or an external solver.</p></div>
-        </a>
+        <article class="card">
+          <a class="card-media" href="PatchWorld/" aria-label="Explore PatchWorld">
+            <img src="assets/patchworld.webp" alt="PatchWorld simulator induction and contradiction-driven patching diagram" width="1980" height="912" loading="lazy">
+          </a>
+          <div class="card-info">
+            <div class="tag-row">
+              <span class="tag">Code World Models</span>
+              <span class="tag demo">Interactive Replay</span>
+            </div>
+            <h3><a href="PatchWorld/">PatchWorld</a></h3>
+            <p>Build an inspectable Python simulator from an agent’s past moves, then replay its mistakes to repair the rules without gradients.</p>
+            <div class="card-links">
+              <a href="PatchWorld/">Project</a>
+              <a href="PatchWorld/#demo">Maze demo</a>
+              <a href="https://arxiv.org/abs/2605.30880">arXiv</a>
+              <a href="https://github.com/HKBU-KnowComp/PatchWorld">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card-media" href="ExperienceCompiler/" aria-label="Explore ExperienceCompiler">
+            <img src="assets/experiencecompiler.webp" alt="ExperienceCompiler verified tool compilation diagram" width="1980" height="1122" loading="lazy">
+          </a>
+          <div class="card-info">
+            <div class="tag-row">
+              <span class="tag">Agent Experience</span>
+              <span class="tag demo">Model Explorer</span>
+            </div>
+            <h3><a href="ExperienceCompiler/">ExperienceCompiler</a></h3>
+            <p>Turn verified agent runs into reusable tools while keeping the original tasks and workspaces as regression tests for every revision.</p>
+            <div class="card-links">
+              <a href="ExperienceCompiler/">Project</a>
+              <a href="ExperienceCompiler/#results">Results</a>
+              <a href="https://arxiv.org/abs/2612.22033">arXiv</a>
+              <a href="ExperienceCompiler/paper.pdf">PDF</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card-media" href="MosaicPFN/" aria-label="Explore MosaicPFN">
+            <img src="assets/mosaicpfn.webp" alt="MosaicPFN local behavioral operator tables diagram" width="2074" height="1491" loading="lazy">
+          </a>
+          <div class="card-info">
+            <div class="tag-row">
+              <span class="tag">Operator World Models</span>
+              <span class="tag demo">Table Swap</span>
+            </div>
+            <h3><a href="MosaicPFN/">MosaicPFN</a></h3>
+            <p>Infer an object’s local transition table from partial observations, then transfer that table to a new layout or an external Bayesian solver.</p>
+            <div class="card-links">
+              <a href="MosaicPFN/">Project</a>
+              <a href="MosaicPFN/#transfer">Table swap</a>
+              <a href="MosaicPFN/MosaicPFN.pdf">Preprint</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="mini-cards">
+        <article class="mini-card">
+          <a href="VisualPatchWorld/" aria-label="Explore VisualPatchWorld">
+            <img src="assets/visualpatchworld.webp" alt="VisualPatchWorld visual control world model loop" width="1612" height="1460" loading="lazy">
+          </a>
+          <div>
+            <div class="tag-row">
+              <span class="tag">Visual Control</span>
+              <span class="tag demo">Model Comparison</span>
+            </div>
+            <h3><a href="VisualPatchWorld/">VisualPatchWorld</a></h3>
+            <p>Uses code LLMs as hypothesis generators for executable visual world models, testing competing physics programs against recorded motion.</p>
+            <div class="links">
+              <a href="VisualPatchWorld/">Project</a>
+              <a href="VisualPatchWorld/#compare">Compare</a>
+              <a href="https://github.com/HKBU-KnowComp/VisualPatchWorld">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="mini-card">
+          <a href="OperationalGrounding/" aria-label="Explore Operational Grounding survey">
+            <img src="assets/operational-grounding.webp" alt="Operational Grounding survey overview" width="1320" height="582" loading="lazy">
+          </a>
+          <div>
+            <div class="tag-row">
+              <span class="tag">Enterprise Agents</span>
+              <span class="tag demo">Policy Case</span>
+            </div>
+            <h3><a href="OperationalGrounding/">Operational Grounding</a></h3>
+            <p>A survey of 32 methods for automating enterprise vocabulary, constraints, workflows, governance, and maintenance for deployable agents.</p>
+            <div class="links">
+              <a href="OperationalGrounding/">Survey</a>
+              <a href="OperationalGrounding/#claim">Example</a>
+              <a href="https://github.com/HKBU-KnowComp/awesome-operational-grounding">Reading list</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
+
+    <section class="band section" aria-labelledby="open-source">
+      <div class="shell">
+        <div class="heading">
+          <div class="heading-lead">
+            <h2 id="open-source">Open-Source &amp; Community Resources</h2>
+            <p>We release executable codebases, pretrained models, curated literature lists, and interactive web demos so every result can be inspected directly.</p>
+          </div>
+        </div>
+        <div class="resources-grid">
+          <article class="resource-card">
+            <span class="tag">Code &amp; Benchmarks</span>
+            <h3>HKBU-KnowComp on GitHub</h3>
+            <p>Open implementations of PatchWorld, VisualPatchWorld, Progress-JEPA, and our curated Awesome Operational Grounding paper list.</p>
+            <div class="links">
+              <a class="go" href="https://github.com/HKBU-KnowComp">Browse GitHub</a>
+            </div>
+          </article>
+          <article class="resource-card">
+            <span class="tag demo">Models &amp; Weights</span>
+            <h3>Hugging Face Hub</h3>
+            <p>Checkpoints and release artifacts from HKBU KnowComp projects hosted for reproducible evaluation and downstream transfer.</p>
+            <div class="links">
+              <a class="go" href="https://huggingface.co/HKBU-KnowComp">Visit Hugging Face</a>
+            </div>
+          </article>
+          <article class="resource-card">
+            <span class="tag venue">Foundational Systems</span>
+            <h3>KnowComp Graph Ecosystem</h3>
+            <p>Open-source knowledge graph and NGDB libraries co-created by Prof. Jiaxin Bai, including AutoSchemaKG (500+ stars), NGDB-Zoo, and NGDBench.</p>
+            <div class="links">
+              <a href="https://github.com/HKUST-KnowComp/AutoSchemaKG">AutoSchemaKG</a>
+              <a href="https://github.com/HKUST-KnowComp/neural_graph_db_training">NGDB-Zoo</a>
+              <a href="https://github.com/HKUST-KnowComp/NGDBench">NGDBench</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="shell section" aria-labelledby="news">
-      <div class="heading"><h2 id="news">News</h2></div>
+      <div class="heading">
+        <h2 id="news">News &amp; Talks</h2>
+        <a class="go" href="https://bjx.fun/post/">PI blog &amp; slides</a>
+      </div>
       <ul class="news">
-        <li><time datetime="2026-12">Dec 2026</time><p><a href="https://arxiv.org/abs/2612.22033">ExperienceCompiler</a> is now on arXiv. See how a scheduling tool learns a new option while keeping old calls working.</p></li>
-        <li><time datetime="2026-11">Nov 2026</time><p>Jiaxin Bai gave a seminar on <a href="https://bjx.fun/p/invited-talk-at-hkustgz-ai-seminar-world-models-for-planning/">world models for planning</a> at HKUST (Guangzhou).</p></li>
-        <li><time datetime="2026-07">Jul 2026</time><p>Two new preprints explore visual planning: <a href="VisualPatchWorld/">VisualPatchWorld</a> and <a href="Progress-JEPA/">Progress-JEPA</a>.</p></li>
-        <li><time datetime="2026-05">May 2026</time><p>We released the <a href="https://arxiv.org/abs/2605.30880">PatchWorld preprint</a>. Try the <a href="PatchWorld/#demo">interactive maze replay</a> to compare the simulator’s predictions with the agent’s observations.</p></li>
+        <li>
+          <time datetime="2026-12">Dec 2026</time>
+          <span class="tag preprint">Preprint</span>
+          <p><a href="ExperienceCompiler/">ExperienceCompiler</a> is now on <a href="https://arxiv.org/abs/2612.22033">arXiv</a>. See how compiled tools replay verified workspaces before accepting a revision.</p>
+        </li>
+        <li>
+          <time datetime="2026-11">Nov 2026</time>
+          <span class="tag talk">Talk</span>
+          <p>Prof. Jiaxin Bai gave an invited seminar on <a href="https://bjx.fun/p/invited-talk-at-hkustgz-ai-seminar-world-models-for-planning/">world models for planning</a> at HKUST (Guangzhou).</p>
+        </li>
+        <li>
+          <time datetime="2026-10">Oct 2026</time>
+          <span class="tag venue">Accepted</span>
+          <p>Two Neural Graph Database papers were accepted: <a href="publications/#ngdb-zoo">NGDB-Zoo</a> at <strong>NeurIPS 2026</strong> and <a href="publications/#ngdbench">NGDBench</a> at <strong>EMNLP 2026 Findings</strong>.</p>
+        </li>
+        <li>
+          <time datetime="2026-09">Sep 2026</time>
+          <span class="tag talk">Talk</span>
+          <p>Prof. Jiaxin Bai gave an invited guide talk on <a href="https://bjx.fun/p/invited-talk-at-ccf-yocsef-code-world-models/">Code World Models</a> at the CCF YOCSEF headquarters technical forum (ICT, CAS).</p>
+        </li>
+        <li>
+          <time datetime="2026-07">Jul 2026</time>
+          <span class="tag preprint">Preprint</span>
+          <p>Two new papers explore visual planning: <a href="Progress-JEPA/">Progress-JEPA</a> and <a href="VisualPatchWorld/">VisualPatchWorld</a>.</p>
+        </li>
+        <li>
+          <time datetime="2026-05">May 2026</time>
+          <span class="tag preprint">Preprint</span>
+          <p>Released <a href="PatchWorld/">PatchWorld</a> (<a href="https://arxiv.org/abs/2605.30880">arXiv</a>, with an <a href="PatchWorld/#demo">interactive maze replay</a>) and the <a href="OperationalGrounding/">Operational Grounding</a> enterprise agent survey.</p>
+        </li>
+        <li>
+          <time datetime="2026-04">Apr 2026</time>
+          <span class="tag milestone">Milestone</span>
+          <p>Launched HKBU KnowComp in the Department of Computer Science at Hong Kong Baptist University; <a href="publications/#autoschemakg">AutoSchemaKG</a> and <a href="publications/#autograph-r1">AutoGraph-R1</a> accepted at <strong>ACL 2026</strong>.</p>
+        </li>
       </ul>
+    </section>
+
+    <section class="shell section" aria-labelledby="join-cta">
+      <div class="cta-card">
+        <div>
+          <p class="eyebrow-light">Open Positions · Rolling Recruitment</p>
+          <h2 id="join-cta">Join HKBU KnowComp</h2>
+          <p>We are recruiting self-motivated PhD students, research assistants, and remote research collaborators passionate about world models, AI agents, neural graph databases, and knowledge reasoning.</p>
+          <div class="actions">
+            <a class="btn main" href="people/#join">View Openings &amp; Tracks</a>
+            <a class="btn" href="https://bjx.fun/prospective-students/">Application Guide (bjx.fun)</a>
+            <a class="btn" href="people/">Meet the Team</a>
+          </div>
+        </div>
+        <ul class="cta-facts">
+          <li><strong>Fully-Funded PhD:</strong> HK$18,550/month regular stipend (rises after qualifying exam) or HK$27,600/month HKPFS.</li>
+          <li><strong>Research Collaboration:</strong> Prospective students can collaborate remotely with GPU/API support before applying.</li>
+          <li><strong>Contact:</strong> Email <a href="mailto:baijiaxin@hkbu.edu.hk">baijiaxin@hkbu.edu.hk</a> with CV, transcripts, and research interests.</li>
+        </ul>
+      </div>
     </section>
   </main>
   <footer>
     <div class="shell bottom">
       <div><strong>HKBU KnowComp</strong><a href="https://www.comp.hkbu.edu.hk/">Department of Computer Science</a> · <a href="https://www.hkbu.edu.hk/">Hong Kong Baptist University</a></div>
-      <div class="links"><a href="people/#join">Contact</a><a href="https://github.com/HKBU-KnowComp">GitHub</a><a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a></div>
+      <div class="links">
+        <a href="https://bjx.fun/">PI Homepage (bjx.fun)</a>
+        <a href="people/#join">Join Us</a>
+        <a href="https://github.com/HKBU-KnowComp">GitHub</a>
+        <a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a>
+      </div>
     </div>
     <button class="whale" type="button" aria-label="Follow the whale to the spotlight project" hidden>
       <img src="assets/whale-tail.webp" alt="" width="215" height="180">

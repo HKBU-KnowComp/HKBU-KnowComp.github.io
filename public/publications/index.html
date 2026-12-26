@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Publications | HKBU KnowComp</title>
-  <meta name="description" content="Selected papers, preprints and citations from the Knowledge Computation Group at HKBU.">
+  <meta name="description" content="Papers, preprints, and citations from the Knowledge Computation Group at Hong Kong Baptist University.">
   <link rel="icon" href="../assets/knowcomp.png">
   <link rel="preload" href="../assets/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/filter.js"></script>
 </head>
 <body>
   <header class="mast">
@@ -28,48 +29,214 @@
       <div class="shell">
         <p class="label">HKBU KnowComp</p>
         <h1>Publications</h1>
-        <p>Selected papers and preprints on world models, planning and the knowledge agents use to act.</p>
+        <p>Selected papers and preprints on world models, planning, agent experience grounding, neural graph databases, and knowledge graph construction.</p>
       </div>
     </div>
-    <section class="shell section">
-      <h2>2026</h2>
-      <article class="item" id="progress-jepa">
-        <span class="accepted">Accepted</span>
-        <h3><a href="../Progress-JEPA/">Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control</a></h3>
-        <p>Jiaxin Bai, Jiaxuan Xiong</p>
-        <div class="links"><a href="https://arxiv.org/abs/2607.25337v4">arXiv:2607.25337v4</a><a href="../Progress-JEPA/paper.pdf">Paper (PDF)</a><a href="../Progress-JEPA/">Project</a><a href="https://github.com/HKBU-KnowComp/Progress-JEPA">Code</a><a href="../Progress-JEPA/#bibtex">BibTeX</a></div>
-      </article>
-      <article class="item">
-        <h3><a href="../ExperienceCompiler/">ExperienceCompiler: Grounding Agent Experience in Verified Instances</a></h3>
-        <p>Hongjun Xu, Jiaxin Bai</p>
-        <div class="links"><a href="https://arxiv.org/abs/2612.22033">arXiv:2612.22033</a><a href="../ExperienceCompiler/paper.pdf">Paper (PDF)</a><a href="../ExperienceCompiler/">Project</a><a href="../ExperienceCompiler/#bibtex">BibTeX</a></div>
-      </article>
-      <article class="item">
-        <h3><a href="../MosaicPFN/">MosaicPFN: Behavioral Operator Tables for Agent World Modeling</a></h3>
-        <p>Hongjun Xu, Jiaxin Bai</p>
-        <div class="links"><a href="../MosaicPFN/MosaicPFN.pdf">Preprint (PDF)</a><a href="../MosaicPFN/">Project</a><a href="https://github.com/HKBU-KnowComp/MosaicPFN">Code</a><a href="https://huggingface.co/HKBU-KnowComp/MosaicPFN">Models</a><a href="../MosaicPFN/#citation">BibTeX</a></div>
-      </article>
-      <article class="item" id="visualpatchworld">
-        <h3><a href="../VisualPatchWorld/">VisualPatchWorld: Code LLMs as Hypothesis Generators for Executable World Models</a></h3>
-        <p>Jiaxin Bai, Jiaxuan Xiong</p>
-        <div class="links"><a href="https://arxiv.org/abs/2607.25236v2">arXiv:2607.25236v2</a><a href="../VisualPatchWorld/paper.pdf">Paper (PDF)</a><a href="../VisualPatchWorld/">Project</a><a href="https://github.com/HKBU-KnowComp/VisualPatchWorld">Code</a><a href="../VisualPatchWorld/#bibtex">BibTeX</a></div>
-      </article>
-      <article class="item">
-        <h3><a href="../OperationalGrounding/">Scaling Enterprise Agent Deployment: A Survey of LLM-Based Operational Grounding Construction</a></h3>
-        <p>Jiaxin Bai, Lihui Liu, Yisen Gao, Zihao Wang, Yangqiu Song</p>
-        <div class="links"><a href="../OperationalGrounding/paper.pdf">Paper (PDF)</a><a href="../OperationalGrounding/">Project</a><a href="https://github.com/HKBU-KnowComp/awesome-operational-grounding">Reading list</a><a href="../OperationalGrounding/#bibtex">BibTeX</a></div>
-      </article>
-      <article class="item">
-        <h3><a href="../PatchWorld/">PatchWorld: Gradient-Free Optimization of Executable World Models for Agent Environments</a></h3>
-        <p>Jiaxin Bai, Hongjun Xu, Yue Guo, Yifei Dong, Jiaxuan Xiong, Tianshi Zheng, Yixia Li, Tianqing Fang, Yufei Li, Yisen Gao, Haoyu Huang, Zhongwei Xie, Hong Ting Tsang, Zihao Wang, Lihui Liu, Jeff Z. Pan, Yangqiu Song</p>
-        <div class="links"><a href="https://arxiv.org/abs/2605.30880v5">arXiv:2605.30880v5</a><a href="../PatchWorld/PatchWorld.pdf">Paper (PDF)</a><a href="../PatchWorld/">Project</a><a href="https://github.com/HKBU-KnowComp/PatchWorld">Code</a><a href="../PatchWorld/#bibtex">BibTeX</a></div>
-      </article>
-    </section>
+
+    <div class="shell section">
+      <div class="filter-bar" data-filter-bar data-filter-unit="papers" hidden>
+        <div class="filter-pills" role="group" aria-label="Filter publications by topic">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="world-models" aria-pressed="false">World Models &amp; Planning</button>
+          <button class="filter-btn" type="button" data-filter="agents" aria-pressed="false">Agents &amp; Grounding</button>
+          <button class="filter-btn" type="button" data-filter="ngdb" aria-pressed="false">Neural Graph Databases</button>
+          <button class="filter-btn" type="button" data-filter="kg" aria-pressed="false">Knowledge Graphs</button>
+        </div>
+        <span class="filter-count" data-filter-count aria-live="polite"></span>
+      </div>
+
+      <section class="pub-group" data-filter-group aria-labelledby="group-2026">
+        <div class="pub-group-head">
+          <h2 id="group-2026">HKBU KnowComp — 2026</h2>
+          <p>Papers with interactive project pages hosted on this site</p>
+        </div>
+
+        <article class="item" id="progress-jepa" data-topics="world-models">
+          <div class="tag-row">
+            <span class="accepted">Accepted</span>
+            <span class="tag">World Models &amp; Planning</span>
+          </div>
+          <h3><a href="../Progress-JEPA/">Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control</a></h3>
+          <p>Jiaxin Bai, Jiaxuan Xiong</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2607.25337v4">arXiv:2607.25337v4</a>
+            <a href="../Progress-JEPA/paper.pdf">Paper (PDF)</a>
+            <a href="../Progress-JEPA/">Project</a>
+            <a href="https://github.com/HKBU-KnowComp/Progress-JEPA">Code</a>
+            <a href="../Progress-JEPA/#bibtex">BibTeX</a>
+          </div>
+        </article>
+
+        <article class="item" id="experiencecompiler" data-topics="agents">
+          <div class="tag-row">
+            <span class="tag preprint">arXiv 2026</span>
+            <span class="tag">Agents &amp; Grounding</span>
+          </div>
+          <h3><a href="../ExperienceCompiler/">ExperienceCompiler: Grounding Agent Experience in Verified Instances</a></h3>
+          <p>Hongjun Xu, Jiaxin Bai</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.22033">arXiv:2612.22033</a>
+            <a href="../ExperienceCompiler/paper.pdf">Paper (PDF)</a>
+            <a href="../ExperienceCompiler/">Project</a>
+            <a href="../ExperienceCompiler/#bibtex">BibTeX</a>
+          </div>
+        </article>
+
+        <article class="item" id="mosaicpfn" data-topics="world-models">
+          <div class="tag-row">
+            <span class="tag preprint">Preprint 2026</span>
+            <span class="tag">World Models &amp; Planning</span>
+          </div>
+          <h3><a href="../MosaicPFN/">MosaicPFN: Behavioral Operator Tables for Agent World Modeling</a></h3>
+          <p>Hongjun Xu, Jiaxin Bai</p>
+          <div class="links">
+            <a href="../MosaicPFN/MosaicPFN.pdf">Preprint (PDF)</a>
+            <a href="../MosaicPFN/">Project</a>
+            <a href="https://github.com/HKBU-KnowComp/MosaicPFN">Code</a>
+            <a href="https://huggingface.co/HKBU-KnowComp/MosaicPFN">Models</a>
+            <a href="../MosaicPFN/#citation">BibTeX</a>
+          </div>
+        </article>
+
+        <article class="item" id="visualpatchworld" data-topics="world-models">
+          <div class="tag-row">
+            <span class="tag preprint">arXiv 2026</span>
+            <span class="tag">World Models &amp; Planning</span>
+          </div>
+          <h3><a href="../VisualPatchWorld/">VisualPatchWorld: Code LLMs as Hypothesis Generators for Executable World Models</a></h3>
+          <p>Jiaxin Bai, Jiaxuan Xiong</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2607.25236v2">arXiv:2607.25236v2</a>
+            <a href="../VisualPatchWorld/paper.pdf">Paper (PDF)</a>
+            <a href="../VisualPatchWorld/">Project</a>
+            <a href="https://github.com/HKBU-KnowComp/VisualPatchWorld">Code</a>
+            <a href="../VisualPatchWorld/#bibtex">BibTeX</a>
+          </div>
+        </article>
+
+        <article class="item" id="operational-grounding" data-topics="agents kg">
+          <div class="tag-row">
+            <span class="tag preprint">Survey 2026</span>
+            <span class="tag">Agents &amp; Grounding</span>
+          </div>
+          <h3><a href="../OperationalGrounding/">Scaling Enterprise Agent Deployment: A Survey of LLM-Based Operational Grounding Construction</a></h3>
+          <p>Jiaxin Bai, Lihui Liu, Yisen Gao, Zihao Wang, Yangqiu Song</p>
+          <div class="links">
+            <a href="../OperationalGrounding/paper.pdf">Paper (PDF)</a>
+            <a href="../OperationalGrounding/">Project</a>
+            <a href="https://github.com/HKBU-KnowComp/awesome-operational-grounding">Reading list</a>
+            <a href="https://bjx.fun/p/automating-the-grounding-layer-a-survey-of-operational-knowledge-for-enterprise-agents/">Blog</a>
+            <a href="../OperationalGrounding/#bibtex">BibTeX</a>
+          </div>
+        </article>
+
+        <article class="item" id="patchworld" data-topics="world-models">
+          <div class="tag-row">
+            <span class="tag preprint">arXiv 2026</span>
+            <span class="tag">World Models &amp; Planning</span>
+          </div>
+          <h3><a href="../PatchWorld/">PatchWorld: Gradient-Free Optimization of Executable World Models for Agent Environments</a></h3>
+          <p>Jiaxin Bai, Hongjun Xu, Yue Guo, Yifei Dong, Jiaxuan Xiong, Tianshi Zheng, Yixia Li, Tianqing Fang, Yufei Li, Yisen Gao, Haoyu Huang, Zhongwei Xie, Hong Ting Tsang, Zihao Wang, Lihui Liu, Jeff Z. Pan, Yangqiu Song</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2605.30880v5">arXiv:2605.30880v5</a>
+            <a href="../PatchWorld/PatchWorld.pdf">Paper (PDF)</a>
+            <a href="../PatchWorld/">Project</a>
+            <a href="https://github.com/HKBU-KnowComp/PatchWorld">Code</a>
+            <a href="../PatchWorld/#bibtex">BibTeX</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="pub-group" id="collaborative" data-filter-group aria-labelledby="collab-2026">
+        <div class="pub-group-head">
+          <h2 id="collab-2026">Selected Collaborative Publications — 2026</h2>
+          <p>Neural Graph Databases and Knowledge Graph systems led or co-authored by group members</p>
+        </div>
+
+        <article class="item" id="ngdb-zoo" data-topics="ngdb">
+          <div class="tag-row">
+            <span class="tag venue">NeurIPS 2026</span>
+            <span class="tag">Neural Graph Databases</span>
+          </div>
+          <h3><a href="https://arxiv.org/abs/2602.21597">NGDB-Zoo: Towards Efficient and Scalable Neural Graph Databases Training</a></h3>
+          <p>Zhongwei Xie, Jiaxin Bai, Shujie Liu, Haoyu Huang, Yufei Li, Yisen Gao, Hong Ting Tsang, Yangqiu Song</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2602.21597">arXiv:2602.21597</a>
+            <a href="https://github.com/HKUST-KnowComp/neural_graph_db_training">Code</a>
+          </div>
+        </article>
+
+        <article class="item" id="ngdbench" data-topics="ngdb">
+          <div class="tag-row">
+            <span class="tag venue">EMNLP 2026 Findings</span>
+            <span class="tag">Neural Graph Databases</span>
+          </div>
+          <h3><a href="https://arxiv.org/abs/2603.05529">NGDBench: Towards Neural Graph Data Management</a></h3>
+          <p>Yufei Li, Yisen Gao, Jiaxuan Xiong, Jiaxin Bai, Shijie Zhong, Haoyu Huang, Zhongwei Xie, Hong Ting Tsang, Yangqiu Song</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2603.05529">arXiv:2603.05529</a>
+            <a href="https://github.com/HKUST-KnowComp/NGDBench">Code</a>
+          </div>
+        </article>
+
+        <article class="item" id="autoschemakg" data-topics="kg">
+          <div class="tag-row">
+            <span class="tag venue">ACL 2026</span>
+            <span class="tag">Knowledge Graphs</span>
+          </div>
+          <h3><a href="https://arxiv.org/abs/2505.23628">AutoSchemaKG: Autonomous Knowledge Graph Construction through Dynamic Schema Induction from Web-Scale Corpora</a></h3>
+          <p>Jiaxin Bai, Wei Fan, Qi Hu, Qing Zong, Chunyang Li, Hong Ting Tsang, Hongyu Luo, Yauwai Yim, Haoyu Huang, Xiao Zhou, Feng Qin, Tianshi Zheng, Xi Peng, Xin Yao, Huiwen Yang, Leijie Wu, Yi Ji, Gong Zhang, Renhai Chen, Yangqiu Song</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2505.23628">arXiv:2505.23628</a>
+            <a href="https://github.com/HKUST-KnowComp/AutoSchemaKG">Code (500+ ★)</a>
+          </div>
+        </article>
+
+        <article class="item" id="autograph-r1" data-topics="kg">
+          <div class="tag-row">
+            <span class="tag venue">ACL 2026</span>
+            <span class="tag">Knowledge Graphs</span>
+          </div>
+          <h3><a href="https://arxiv.org/abs/2510.15339">AutoGraph-R1: End-to-End Reinforcement Learning for Knowledge Graph Construction</a></h3>
+          <p>Hong Ting Tsang, Jiaxin Bai, Haoyu Huang, Qiao Xiao, Tianshi Zheng, Baixuan Xu, Shujie Liu, Yangqiu Song</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2510.15339">arXiv:2510.15339</a>
+            <a href="https://github.com/HKUST-KnowComp/AutoGraph-R1">Code</a>
+          </div>
+        </article>
+
+        <article class="item" id="intention-kg" data-topics="kg">
+          <div class="tag-row">
+            <span class="tag venue">EACL 2026</span>
+            <span class="tag">Knowledge Graphs</span>
+          </div>
+          <h3><a href="https://arxiv.org/abs/2412.11500">Intention Knowledge Graph Construction for User Intention Relation Modeling</a></h3>
+          <p>Jiaxin Bai, Zhaobo Wang, Junfei Cheng, Dan Yu, Zerui Huang, Weiqi Wang, Xin Liu, Chen Luo, Yanming Zhu, Bo Li, Yangqiu Song</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2412.11500">arXiv:2412.11500</a>
+            <a href="https://github.com/HKUST-KnowComp/RelationalIntentionGraph">Code</a>
+          </div>
+        </article>
+      </section>
+
+      <aside class="archive-note" aria-label="Earlier publications">
+        <p>Looking for earlier publications (2020–2025) on complex query answering, abductive reasoning, and neural graph databases?</p>
+        <div class="links">
+          <a class="go" href="https://bjx.fun/selected-publication/">Selected Archive (bjx.fun)</a>
+          <a href="https://scholar.google.com/citations?user=BHQiBpQAAAAJ&amp;hl=en">Google Scholar</a>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer>
     <div class="shell bottom">
       <div><strong>HKBU KnowComp</strong><a href="https://www.comp.hkbu.edu.hk/">Department of Computer Science</a> · <a href="https://www.hkbu.edu.hk/">Hong Kong Baptist University</a></div>
-      <div class="links"><a href="../people/#join">Contact</a><a href="https://github.com/HKBU-KnowComp">GitHub</a><a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a></div>
+      <div class="links">
+        <a href="https://bjx.fun/">PI Homepage (bjx.fun)</a>
+        <a href="../people/#join">Join Us</a>
+        <a href="https://github.com/HKBU-KnowComp">GitHub</a>
+        <a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a>
+      </div>
     </div>
   </footer>
 </body>
