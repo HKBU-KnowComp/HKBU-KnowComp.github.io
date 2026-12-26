@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>People | HKBU KnowComp</title>
-  <meta name="description" content="Meet the members of HKBU KnowComp and learn how to join the group.">
+  <meta name="description" content="Meet the principal investigator and researchers of HKBU KnowComp and learn how to join the group.">
   <link rel="icon" href="../assets/knowcomp.png">
   <link rel="preload" href="../assets/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
@@ -28,49 +28,120 @@
       <div class="shell">
         <p class="label">HKBU KnowComp</p>
         <h1>People</h1>
-        <p>Our group is based in the Department of Computer Science at Hong Kong Baptist University.</p>
+        <p>We are a research group in the Department of Computer Science at Hong Kong Baptist University studying structured knowledge, world models, and planning agents.</p>
       </div>
     </div>
+
     <div class="shell section">
-      <article class="entry" id="jiaxin-bai">
-        <div class="member"><span class="initials" aria-hidden="true">JB</span><div><h2>Jiaxin Bai</h2><p>Assistant Professor</p></div></div>
-        <div>
-          <p>Jiaxin leads the group at HKBU. He studies how neural graph databases can answer complex queries, how to construct knowledge graphs from text, and how agents can use executable world models to plan.</p>
-          <div class="links">
-            <a href="https://bjx.fun/">Homepage</a>
-            <a href="https://www.comp.hkbu.edu.hk/v1/index.php?page=profile&amp;id=baijiaxin">HKBU profile</a>
-            <a href="https://scholar.google.com/citations?user=BHQiBpQAAAAJ&amp;hl=en">Google Scholar</a>
-            <a href="mailto:baijiaxin@hkbu.edu.hk">Email</a>
+      <section class="people-section" aria-labelledby="pi-heading">
+        <h2 id="pi-heading">Principal Investigator</h2>
+        <article class="pi-card" id="jiaxin-bai">
+          <span class="initials" aria-hidden="true">JB</span>
+          <div>
+            <h3>Jiaxin Bai</h3>
+            <p class="pi-role">Assistant Professor · Department of Computer Science, HKBU</p>
+            <p>Jiaxin leads HKBU KnowComp. Before joining HKBU in April 2026, he was a Postdoctoral Fellow supported by the RGC Junior Research Fellow Scheme and earned his Ph.D. (HKPFS) in Computer Science and Engineering at HKUST under Prof. Yangqiu Song. He also visited Prof. Jeff Z. Pan at the University of Edinburgh and completed two Applied Scientist internships at Amazon Search in Palo Alto.</p>
+            <div class="tag-row">
+              <span class="tag">Neural Graph Databases</span>
+              <span class="tag">World Models</span>
+              <span class="tag">Knowledge Graphs</span>
+              <span class="tag">AI Agents</span>
+            </div>
+            <div class="links">
+              <a class="go" href="https://bjx.fun/">Personal Homepage (bjx.fun)</a>
+              <a href="https://www.comp.hkbu.edu.hk/v1/index.php?page=profile&amp;id=baijiaxin">HKBU Profile</a>
+              <a href="https://scholar.google.com/citations?user=BHQiBpQAAAAJ&amp;hl=en">Google Scholar</a>
+              <a href="https://github.com/marcos0318">GitHub</a>
+              <a href="mailto:baijiaxin@hkbu.edu.hk">Email</a>
+            </div>
           </div>
+        </article>
+      </section>
+
+      <section class="people-section" aria-labelledby="members-heading">
+        <h2 id="members-heading">Researchers &amp; Students</h2>
+        <div class="member-grid">
+          <article class="member-card" id="jiaxuan-xiong">
+            <div class="member">
+              <span class="initials" aria-hidden="true">JX</span>
+              <div>
+                <h3>Jiaxuan Xiong</h3>
+                <p>PhD Student</p>
+              </div>
+            </div>
+            <p>Jiaxuan studies how agents learn and use world models for planning. His research spans executable text-environment simulators in <a href="../PatchWorld/">PatchWorld</a>, visual physics program discovery in <a href="../VisualPatchWorld/">VisualPatchWorld</a>, and plan-aware latent representations in <a href="../Progress-JEPA/">Progress-JEPA</a>.</p>
+            <div class="tag-row">
+              <span class="tag">World Models</span>
+              <span class="tag">Visual Control</span>
+              <span class="tag">Latent Planning</span>
+            </div>
+            <div class="links">
+              <a href="../Progress-JEPA/">Progress-JEPA</a>
+              <a href="../VisualPatchWorld/">VisualPatchWorld</a>
+              <a href="../PatchWorld/">PatchWorld</a>
+            </div>
+          </article>
+
+          <article class="member-card" id="hongjun-xu">
+            <div class="member">
+              <span class="initials" aria-hidden="true">HX</span>
+              <div>
+                <h3>Hongjun Xu</h3>
+                <p>Research Assistant</p>
+              </div>
+            </div>
+            <p>Hongjun studies what agents can distill and reuse from past experience. His work compiles verified executions into regression-tested tools in <a href="../ExperienceCompiler/">ExperienceCompiler</a>, infers portable behavioral operator tables in <a href="../MosaicPFN/">MosaicPFN</a>, and builds executable world models for text agents.</p>
+            <div class="tag-row">
+              <span class="tag">Experience Compilation</span>
+              <span class="tag">Operator Tables</span>
+              <span class="tag">Text Agents</span>
+            </div>
+            <div class="links">
+              <a href="https://our0boros.party/about/">Homepage</a>
+              <a href="https://github.com/our0boros">GitHub</a>
+              <a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="entry" id="hongjun-xu">
-        <div class="member"><span class="initials" aria-hidden="true">HX</span><div><h2>Hongjun Xu</h2><p>Research Assistant</p></div></div>
-        <div>
-          <p>Hongjun studies what agents can reuse from past experience. His work turns verified runs into tools in <a href="../ExperienceCompiler/">ExperienceCompiler</a> and infers local rules from partial observations in <a href="../MosaicPFN/">MosaicPFN</a>. He also works on executable world models for text agents.</p>
-          <div class="links"><a href="https://our0boros.party/about/">Homepage</a><a href="https://github.com/our0boros">GitHub</a><a href="mailto:cshjxu@comp.hkbu.edu.hk">Email</a></div>
-        </div>
-      </article>
-      <article class="entry" id="jiaxuan-xiong">
-        <div class="member"><span class="initials" aria-hidden="true">JX</span><div><h2>Jiaxuan Xiong</h2><p>PhD Student</p></div></div>
-        <div>
-          <p>Jiaxuan studies how agents use world models to plan. This research spans learning the rules of text environments in <a href="../PatchWorld/">PatchWorld</a>, predicting motion from images and measuring progress toward a goal.</p>
-          <div class="links"><a href="../VisualPatchWorld/">VisualPatchWorld</a><a href="../Progress-JEPA/">Progress-JEPA</a></div>
-        </div>
-      </article>
+      </section>
     </div>
-    <section class="join" id="join">
+
+    <section class="join" id="join" aria-labelledby="join-heading">
       <div class="shell">
-        <h2>Join Us</h2>
-        <p>Interested in a PhD or a research collaboration? Read Prof. Bai’s application guide for current openings, eligibility and materials to send. For research enquiries, contact <a href="mailto:baijiaxin@hkbu.edu.hk">baijiaxin@hkbu.edu.hk</a>.</p>
-        <div class="links"><a class="go" href="https://bjx.fun/prospective-students/">Application guide</a><a class="go" href="https://gs.hkbu.edu.hk/admission/">HKBU Graduate School</a></div>
+        <p class="label">Open Positions</p>
+        <h2 id="join-heading">Join Us</h2>
+        <p class="join-intro">We welcome self-motivated students and researchers interested in world models, agentic planning, neural graph databases, and knowledge-centric AI. Read Prof. Bai’s full application guide on <a href="https://bjx.fun/prospective-students/">bjx.fun</a> before reaching out.</p>
+        <div class="tracks">
+          <article class="track">
+            <h3>PhD Students (Rolling)</h3>
+            <p>Fully-funded 3–4 year PhD positions in HKBU Computer Science. Regular scholarship is HK$18,550/month (rises after qualifying exam); outstanding candidates are encouraged to apply for HKPFS (HK$27,600/month).</p>
+          </article>
+          <article class="track">
+            <h3>Research Assistants &amp; Interns</h3>
+            <p>On-site or remote research assistantships for motivated Bachelor’s and Master’s students with strong Python/PyTorch skills looking to build flagship open-source systems and publications.</p>
+          </article>
+          <article class="track">
+            <h3>Research Collaborators</h3>
+            <p>Prospective PhD applicants can first collaborate on an active group topic with GPU/API resource support and close mentoring. Strong collaborations can lead to PhD offers or recommendation letters.</p>
+          </article>
+        </div>
+        <div class="actions join-actions">
+          <a class="btn main" href="https://bjx.fun/prospective-students/">Full Application Guide (bjx.fun)</a>
+          <a class="btn" href="https://gs.hkbu.edu.hk/admission/">HKBU Graduate School</a>
+          <a class="btn" href="mailto:baijiaxin@hkbu.edu.hk">Email baijiaxin@hkbu.edu.hk</a>
+        </div>
       </div>
     </section>
   </main>
   <footer>
     <div class="shell bottom">
       <div><strong>HKBU KnowComp</strong><a href="https://www.comp.hkbu.edu.hk/">Department of Computer Science</a> · <a href="https://www.hkbu.edu.hk/">Hong Kong Baptist University</a></div>
-      <div class="links"><a href="../people/#join">Contact</a><a href="https://github.com/HKBU-KnowComp">GitHub</a><a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a></div>
+      <div class="links">
+        <a href="https://bjx.fun/">PI Homepage (bjx.fun)</a>
+        <a href="../people/#join">Join Us</a>
+        <a href="https://github.com/HKBU-KnowComp">GitHub</a>
+        <a href="https://huggingface.co/HKBU-KnowComp">Hugging Face</a>
+      </div>
     </div>
   </footer>
 </body>
