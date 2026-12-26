@@ -460,6 +460,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: white;
   box-shadow: var(--shadow-sm);
 }
+.mini-card:only-child { grid-column: 1 / -1; grid-template-columns: 200px 1fr; }
 .mini-card:hover { border-color: #9ab9ea; box-shadow: var(--shadow-md); }
 .mini-card img {
   display: block;
@@ -830,7 +831,7 @@ footer { border-top: 1px solid var(--line); background: white; }
   h2 { font-size: clamp(23px, 6vw, 29px); }
   .news li { grid-template-columns: auto 1fr; gap: 6px 12px; }
   .news p { grid-column: 1 / -1; }
-  .mini-card { grid-template-columns: 1fr; }
+  .mini-card, .mini-card:only-child { grid-template-columns: 1fr; }
   .mini-card img { max-width: 260px; }
   .subhero { padding: 34px 0; }
   .subhero h1 { font-size: 36px; }
