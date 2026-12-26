@@ -206,23 +206,6 @@ a:hover { text-decoration-thickness: 2px; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(23, 88, 207, 0.14);
-  max-width: 44em;
-  font: 520 14.5px/1.45 var(--display);
-  color: #3d5476;
-}
-.hero-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.hero-meta strong { color: var(--navy); font-weight: 660; }
 
 /* Sections & Headings */
 .section { padding-block: clamp(44px, 4vw, 66px); }
@@ -736,7 +719,6 @@ a:hover { text-decoration-thickness: 2px; }
   margin-bottom: 12px;
 }
 .pi-card p { max-width: 72ch; font-size: 16px; line-height: 1.64; }
-.pi-card .tag-row { margin-top: 14px; }
 .initials {
   flex: none;
   display: grid;
